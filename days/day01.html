@@ -1,0 +1,1421 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>流行声乐 60 天进阶课 · Day 01 告别大白嗓</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      background-color: #F8F7F4;
+      color: #18181B;
+      -webkit-font-smoothing: antialiased;
+    }
+    .breath-ring {
+      transition: transform 0.9s cubic-bezier(0.4, 0, 0.2, 1), background-color 0.5s ease, box-shadow 0.5s ease;
+    }
+    .note-pill {
+      transition: transform 0.15s ease, background-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .note-pill.active {
+      transform: translateY(-4px) scale(1.08);
+      background-color: #D97706;
+      color: #FFFFFF;
+      box-shadow: 0 8px 20px -4px rgba(217, 119, 6, 0.45);
+    }
+    .piano-key {
+      transition: background-color 0.1s ease, transform 0.08s ease;
+    }
+    .piano-key:active, .piano-key.pressed {
+      transform: translateY(2px);
+      background-color: #FEF3C7;
+    }
+    .toast-enter {
+      animation: toastSlide 0.25s ease-out forwards;
+    }
+    @keyframes toastSlide {
+      from { opacity: 0; transform: translate(-50%, 16px); }
+      to { opacity: 1; transform: translate(-50%, 0); }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Top Header & Navigation -->
+  <header class="sticky top-0 z-30 bg-white/90 backdrop-blur-md border-b border-stone-200">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6">
+      <div class="flex items-center justify-between h-16 gap-3">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div class="w-9 h-9 rounded-xl bg-stone-900 text-amber-400 flex items-center justify-center shrink-0 shadow-sm">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/>
+              <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+              <line x1="12" x2="12" y1="19" y2="22"/>
+            </svg>
+          </div>
+          <div class="truncate">
+            <div class="text-sm sm:text-base font-bold tracking-tight text-stone-900 truncate">声乐进阶实验室 · POP VOCAL</div>
+            <div class="text-xs text-stone-500 hidden sm:block">60 天告别大白嗓 · KTV 与舞台实战体系</div>
+          </div>
+        </div>
+
+        <!-- Global Voice Type Switch -->
+        <div class="flex items-center gap-1 bg-stone-100 p-1 rounded-lg border border-stone-200 shrink-0" role="group" aria-label="声部切换">
+          <button id="btnVoiceMale" type="button" class="px-2.5 py-1 text-xs font-semibold rounded-md transition-colors bg-stone-900 text-white shadow-sm">
+            男声 (C3起)
+          </button>
+          <button id="btnVoiceFemale" type="button" class="px-2.5 py-1 text-xs font-semibold rounded-md transition-colors text-stone-600 hover:text-stone-900">
+            女声 (G3起)
+          </button>
+        </div>
+      </div>
+
+      <!-- Tab Bar -->
+      <nav class="flex gap-1 sm:gap-2 overflow-x-auto pb-2 -mb-px no-scrollbar" aria-label="主导航">
+        <button data-tab="lesson" type="button" class="tab-btn whitespace-nowrap px-3.5 py-2 text-sm font-semibold rounded-lg bg-amber-50 text-amber-800 border border-amber-200/80">
+          Day 01 今日课程
+        </button>
+        <button data-tab="lab" type="button" class="tab-btn whitespace-nowrap px-3.5 py-2 text-sm font-medium rounded-lg text-stone-600 hover:bg-stone-100 border border-transparent">
+          声乐练声台
+        </button>
+        <button data-tab="roadmap" type="button" class="tab-btn whitespace-nowrap px-3.5 py-2 text-sm font-medium rounded-lg text-stone-600 hover:bg-stone-100 border border-transparent">
+          60 天路线图
+        </button>
+        <button data-tab="checkin" type="button" class="tab-btn whitespace-nowrap px-3.5 py-2 text-sm font-medium rounded-lg text-stone-600 hover:bg-stone-100 border border-transparent">
+          打卡与次日迭代
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+    <!-- ==================== TAB 1: DAY 01 LESSON ==================== -->
+    <section id="tab-lesson" class="tab-panel space-y-6">
+      <!-- Hero Card -->
+      <div class="rounded-2xl bg-gradient-to-br from-stone-900 via-stone-800 to-stone-900 text-white p-6 sm:p-8 shadow-lg relative overflow-hidden">
+        <div class="absolute right-0 top-0 w-64 h-64 bg-amber-500/10 rounded-full blur-3xl -translate-y-1/2 translate-x-1/3 pointer-events-none"></div>
+        <div class="relative z-10 flex flex-col md:flex-row md:items-end justify-between gap-6">
+          <div class="space-y-3 max-w-2xl">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/20 border border-amber-400/30 text-amber-300 text-xs font-semibold tracking-wide">
+              <span>STAGE 1 · 气息与松弛破冰</span>
+              <span>·</span>
+              <span>DAY 01 / 60</span>
+            </div>
+            <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight leading-tight">
+              告别大白嗓第一课：唤醒腹式气息 × 弹唇卸力
+            </h1>
+            <p class="text-stone-300 text-sm sm:text-base leading-relaxed">
+              大白嗓的根源不是嗓子差，而是“用说话的浅呼吸 + 喉咙硬推”在唱歌。今天只做一件事：把发力点从脖子往下挪到腹部，用弹唇和哼鸣体验一次“不费嗓子也能发声”的体感。
+            </p>
+          </div>
+          <div class="flex flex-col sm:flex-row md:flex-col gap-2.5 shrink-0">
+            <div class="bg-white/10 backdrop-blur-sm border border-white/10 rounded-xl px-4 py-3 text-left">
+              <div class="text-xs text-stone-400">今日预计耗时</div>
+              <div class="text-lg font-bold text-white">20 分钟 <span class="text-xs font-normal text-amber-300">· 4 个模块</span></div>
+            </div>
+            <button id="btnGoLabFromHero" type="button" class="px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-stone-950 font-bold text-sm transition-colors shadow-sm text-center">
+              打开声乐练声台 →
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Progress Strip -->
+      <div class="bg-white rounded-2xl border border-stone-200 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-sm">
+        <div class="space-y-1">
+          <div class="text-sm font-bold text-stone-900">Day 01 完成进度</div>
+          <p class="text-xs text-stone-500">每练完一个模块就勾选下方卡片，全部完成后去「打卡与次日迭代」生成反馈。</p>
+        </div>
+        <div class="flex items-center gap-3 min-w-[200px]">
+          <div class="flex-1 h-2.5 bg-stone-100 rounded-full overflow-hidden">
+            <div id="lessonProgressBar" class="h-full bg-amber-500 rounded-full transition-all duration-300" style="width: 0%;"></div>
+          </div>
+          <span id="lessonProgressText" class="text-sm font-bold text-stone-900 tabular-nums">0/4</span>
+        </div>
+      </div>
+
+      <!-- 4 Training Modules -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+
+        <!-- Module 1 -->
+        <article class="bg-white rounded-2xl border border-stone-200 p-5 sm:p-6 shadow-sm flex flex-col justify-between gap-4">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-2.5 py-1 rounded-md bg-teal-50 text-teal-700 text-xs font-bold">模块 1 · 5 分钟</span>
+              <label class="inline-flex items-center gap-2 text-xs font-semibold text-stone-600 cursor-pointer select-none">
+                <input type="checkbox" class="drill-check w-4 h-4 rounded accent-amber-600" data-drill="breath" />
+                <span>已完成</span>
+              </label>
+            </div>
+            <h2 class="text-lg font-bold text-stone-900">4-2-8 腹式呼吸与匀速“嘶”音</h2>
+            <p class="text-sm text-stone-600 leading-relaxed">
+              先解决“气不够用、尾音发抖”。把手放在肚脐上方和两侧肋骨，吸气时感觉腰腹像气球一样向四周鼓起，<strong>肩膀绝对不能耸起</strong>。
+            </p>
+            <ul class="text-sm text-stone-700 space-y-1.5 bg-stone-50 rounded-xl p-3.5 border border-stone-100">
+              <li>• <strong>吸气 4 秒</strong>：像闻花香一样从鼻口轻缓吸进小腹</li>
+              <li>• <strong>保持 2 秒</strong>：腰腹撑住，不要憋死喉咙</li>
+              <li>• <strong>吐气 8 秒</strong>：上下牙轻合，匀速发出细长“嘶——”声，音量全程稳定不抖动</li>
+              <li>• <strong>目标</strong>：连续做 5 组，熟练后切到 12 秒进阶</li>
+            </ul>
+          </div>
+          <button type="button" data-jump-lab="breath" class="jump-lab-btn w-full py-2.5 px-4 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-sm font-semibold transition-colors">
+            去练声台开启 4-2-8 呼吸计时器
+          </button>
+        </article>
+
+        <!-- Module 2 -->
+        <article class="bg-white rounded-2xl border border-stone-200 p-5 sm:p-6 shadow-sm flex flex-col justify-between gap-4">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-2.5 py-1 rounded-md bg-amber-50 text-amber-700 text-xs font-bold">模块 2 · 5 分钟</span>
+              <label class="inline-flex items-center gap-2 text-xs font-semibold text-stone-600 cursor-pointer select-none">
+                <input type="checkbox" class="drill-check w-4 h-4 rounded accent-amber-600" data-drill="lip" />
+                <span>已完成</span>
+              </label>
+            </div>
+            <h2 class="text-lg font-bold text-stone-900">弹唇 3 音短音阶 (1-2-3-2-1)</h2>
+            <p class="text-sm text-stone-600 leading-relaxed">
+              流行声乐公认的“大白嗓克星”。双唇放松轻闭，用气息吹动嘴唇发出“嘟噜噜（Brrr）”的震动，同时带出音高。只要喉咙一紧，嘴唇就会立刻停转，是最诚实的卸力检测器。
+            </p>
+            <ul class="text-sm text-stone-700 space-y-1.5 bg-stone-50 rounded-xl p-3.5 border border-stone-100">
+              <li>• <strong>如果弹不起来</strong>：用两根食指轻轻托住嘴角两侧的脸颊向上提一点</li>
+              <li>• <strong>发力要点</strong>：小腹微微向内托送气息，下巴和脖子完全松弛</li>
+              <li>• <strong>跟练方式</strong>：跟着钢琴 1-2-3-2-1 每次升半音，往返 6 组</li>
+            </ul>
+          </div>
+          <button type="button" data-jump-lab="scale-lip" class="jump-lab-btn w-full py-2.5 px-4 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-sm font-semibold transition-colors">
+            去练声台跟练弹唇音阶
+          </button>
+        </article>
+
+        <!-- Module 3 -->
+        <article class="bg-white rounded-2xl border border-stone-200 p-5 sm:p-6 shadow-sm flex flex-col justify-between gap-4">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-2.5 py-1 rounded-md bg-indigo-50 text-indigo-700 text-xs font-bold">模块 3 · 5 分钟</span>
+              <label class="inline-flex items-center gap-2 text-xs font-semibold text-stone-600 cursor-pointer select-none">
+                <input type="checkbox" class="drill-check w-4 h-4 rounded accent-amber-600" data-drill="hum" />
+                <span>已完成</span>
+              </label>
+            </div>
+            <h2 class="text-lg font-bold text-stone-900">闭口哼鸣 5 音音阶 (1-2-3-4-5-4-3-2-1)</h2>
+            <p class="text-sm text-stone-600 leading-relaxed">
+              用来打破大白嗓“声音扁在嘴里”的局限，第一次找到<strong>共鸣集中点</strong>。嘴唇轻合，内部像含着半口温水（上下牙微微分开，不咬牙），发温柔的“嗯（M）”音。
+            </p>
+            <ul class="text-sm text-stone-700 space-y-1.5 bg-stone-50 rounded-xl p-3.5 border border-stone-100">
+              <li>• <strong>正确体感</strong>：手指轻触鼻翼和嘴唇，能摸到明显的麻酥酥震动感</li>
+              <li>• <strong>避坑提醒</strong>：不要捏着鼻子发闷声，也不要刻意大声喊</li>
+              <li>• <strong>跟练方式</strong>：跟着 5 音音阶平稳连贯滑动，不漏气、不断开</li>
+            </ul>
+          </div>
+          <button type="button" data-jump-lab="scale-hum" class="jump-lab-btn w-full py-2.5 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold transition-colors">
+            去练声台跟练哼鸣音阶
+          </button>
+        </article>
+
+        <!-- Module 4 -->
+        <article class="bg-white rounded-2xl border border-stone-200 p-5 sm:p-6 shadow-sm flex flex-col justify-between gap-4">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-2.5 py-1 rounded-md bg-rose-50 text-rose-700 text-xs font-bold">模块 4 · 5 分钟</span>
+              <label class="inline-flex items-center gap-2 text-xs font-semibold text-stone-600 cursor-pointer select-none">
+                <input type="checkbox" class="drill-check w-4 h-4 rounded accent-amber-600" data-drill="song" />
+                <span>已完成</span>
+              </label>
+            </div>
+            <h2 class="text-lg font-bold text-stone-900">流行乐句实战 + 录音回听诊断</h2>
+            <p class="text-sm text-stone-600 leading-relaxed">
+              学声乐最忌讳“练声归练声，唱歌照样喊”。选一首中音区为主的慢歌，先用<strong>弹唇把主歌哼一遍</strong>，记住那种轻松送气的感觉，再带入歌词唱一遍并录音回听。
+            </p>
+            <div class="bg-stone-50 rounded-xl p-3.5 border border-stone-100 space-y-2 text-sm">
+              <div class="font-semibold text-stone-800">Day 01 推荐试唱选段（中音区友好）：</div>
+              <div class="flex flex-wrap gap-1.5">
+                <span class="px-2.5 py-1 rounded-md bg-white border border-stone-200 text-xs text-stone-700">男声：朴树《平凡之路》主歌</span>
+                <span class="px-2.5 py-1 rounded-md bg-white border border-stone-200 text-xs text-stone-700">男声：陈奕迅《十年》主歌</span>
+                <span class="px-2.5 py-1 rounded-md bg-white border border-stone-200 text-xs text-stone-700">女声：田馥甄《小幸运》主歌</span>
+                <span class="px-2.5 py-1 rounded-md bg-white border border-stone-200 text-xs text-stone-700">女声：梁静茹《暖暖》主歌</span>
+              </div>
+            </div>
+          </div>
+          <button type="button" data-jump-lab="recorder" class="jump-lab-btn w-full py-2.5 px-4 rounded-xl bg-stone-900 hover:bg-stone-800 text-white text-sm font-semibold transition-colors">
+            去练声台录音回听自检
+          </button>
+        </article>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: VOCAL LAB ==================== -->
+    <section id="tab-lab" class="tab-panel hidden space-y-6">
+
+      <!-- Lab Tool 1: Interactive Piano Scale Player -->
+      <div id="lab-scale-card" class="bg-white rounded-2xl border border-stone-200 p-5 sm:p-6 shadow-sm space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-stone-100 pb-4">
+          <div>
+            <h2 class="text-lg font-bold text-stone-900">钢琴音阶跟练器</h2>
+            <p class="text-xs text-stone-500 mt-0.5">内置实时合成钢琴音色，自动适配右上角「男声/女声」起始音区</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <span id="currentVoiceBadge" class="px-2.5 py-1 rounded-lg bg-amber-50 text-amber-800 border border-amber-200 text-xs font-bold">当前：男声基准 (C3)</span>
+          </div>
+        </div>
+
+        <!-- Pattern Selector -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+          <button type="button" data-pattern="lip3" class="pattern-btn text-left p-3 rounded-xl border-2 border-amber-500 bg-amber-50/70 transition-all">
+            <div class="text-sm font-bold text-stone-900">1. 弹唇 3 音短音阶</div>
+            <div class="text-xs text-stone-600 mt-0.5">1 - 2 - 3 - 2 - 1 · 卸力热身</div>
+          </button>
+          <button type="button" data-pattern="hum5" class="pattern-btn text-left p-3 rounded-xl border border-stone-200 bg-white hover:bg-stone-50 transition-all">
+            <div class="text-sm font-bold text-stone-900">2. 闭口哼鸣 5 音阶</div>
+            <div class="text-xs text-stone-600 mt-0.5">1 - 2 - 3 - 4 - 5 - 4 - 3 - 2 - 1</div>
+          </button>
+          <button type="button" data-pattern="sustain" class="pattern-btn text-left p-3 rounded-xl border border-stone-200 bg-white hover:bg-stone-50 transition-all">
+            <div class="text-sm font-bold text-stone-900">3. 长音气息稳控</div>
+            <div class="text-xs text-stone-600 mt-0.5">1 (4拍长音) - 5 - 3 - 1</div>
+          </button>
+        </div>
+
+        <!-- Note Visualizer -->
+        <div class="bg-stone-900 rounded-2xl p-5 text-white space-y-4">
+          <div class="flex items-center justify-between text-xs text-stone-400">
+            <span>当前调性：<strong id="currentKeyLabel" class="text-amber-400 text-sm">C3 大调</strong></span>
+            <span id="scaleStatusText">点击「播放音阶」开始跟练</span>
+          </div>
+          <div id="notePillsContainer" class="flex flex-wrap items-center justify-center gap-2 sm:gap-3 py-3 min-h-[64px]">
+            <!-- Dynamically rendered note pills -->
+          </div>
+        </div>
+
+        <!-- Controls Row -->
+        <div class="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4">
+          <div class="flex flex-wrap items-center gap-2">
+            <button id="btnPlayScale" type="button" class="px-5 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-sm font-bold transition-colors shadow-sm flex items-center gap-2">
+              <span id="playScaleIcon">▶</span>
+              <span id="playScaleLabel">播放当前音阶</span>
+            </button>
+            <button id="btnStopScale" type="button" class="px-4 py-2.5 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-700 text-sm font-semibold transition-colors">
+              停止
+            </button>
+            <div class="flex items-center gap-1 ml-1">
+              <button id="btnKeyDown" type="button" class="px-3 py-2 rounded-lg border border-stone-200 hover:bg-stone-100 text-xs font-bold text-stone-700">- 半音</button>
+              <button id="btnKeyReset" type="button" class="px-2.5 py-2 rounded-lg border border-stone-200 hover:bg-stone-100 text-xs font-medium text-stone-500">重置调</button>
+              <button id="btnKeyUp" type="button" class="px-3 py-2 rounded-lg border border-stone-200 hover:bg-stone-100 text-xs font-bold text-stone-700">+ 半音</button>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-4">
+            <label class="flex items-center gap-2 text-xs font-semibold text-stone-700">
+              <span>速度</span>
+              <input id="bpmSlider" type="range" min="60" max="115" value="84" class="w-24 accent-amber-600" />
+              <span id="bpmValue" class="w-14 text-right tabular-nums text-stone-900">84 BPM</span>
+            </label>
+            <label class="inline-flex items-center gap-1.5 text-xs font-semibold text-stone-700 cursor-pointer select-none">
+              <input id="autoStepUpToggle" type="checkbox" checked class="w-4 h-4 rounded accent-amber-600" />
+              <span>播完自动升半音连练</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Mini Reference Keyboard -->
+        <div class="pt-2 border-t border-stone-100">
+          <div class="text-xs font-semibold text-stone-500 mb-2">单音定调小键盘（点击任意键听基准音高）</div>
+          <div id="miniKeyboard" class="grid grid-cols-8 gap-1.5">
+            <!-- Dynamically rendered 8 diatonic keys -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Lab Tool 2 & 3 Grid: Breath Timer + Self Recorder -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+
+        <!-- Tool 2: 4-2-8 Breath & S-Sound Timer -->
+        <div id="lab-breath-card" class="bg-white rounded-2xl border border-stone-200 p-5 sm:p-6 shadow-sm flex flex-col justify-between gap-5">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <h2 class="text-lg font-bold text-stone-900">4-2-8 腹式呼吸与嘶音计时</h2>
+              <p class="text-xs text-stone-500 mt-0.5">控制吐气平稳度，建议每次练满 5 轮</p>
+            </div>
+            <span id="breathRoundBadge" class="px-2.5 py-1 rounded-full bg-teal-50 text-teal-700 text-xs font-bold">已完成 0 轮</span>
+          </div>
+
+          <!-- Visual Breathing Circle -->
+          <div class="flex flex-col items-center justify-center py-6">
+            <div class="relative w-44 h-44 flex items-center justify-center">
+              <div id="breathOuterRing" class="breath-ring absolute inset-0 rounded-full bg-teal-100/70 scale-75"></div>
+              <div id="breathInnerRing" class="breath-ring relative w-32 h-32 rounded-full bg-teal-600 text-white flex flex-col items-center justify-center shadow-md">
+                <div id="breathPhaseText" class="text-sm font-bold tracking-wide">准备开始</div>
+                <div id="breathCountdown" class="text-3xl font-extrabold tabular-nums mt-0.5">--</div>
+              </div>
+            </div>
+            <p id="breathCueHint" class="text-xs text-stone-500 mt-4 text-center min-h-[18px]">
+              放松双肩，一手放小腹，准备感受腰腹向外扩张
+            </p>
+          </div>
+
+          <!-- Breath Settings & Buttons -->
+          <div class="space-y-3">
+            <div class="flex items-center justify-between bg-stone-50 p-2.5 rounded-xl border border-stone-100">
+              <span class="text-xs font-semibold text-stone-600">嘶音吐气时长：</span>
+              <div class="flex gap-1.5">
+                <button type="button" data-exhale="8" class="exhale-opt px-2.5 py-1 rounded-lg text-xs font-bold bg-teal-600 text-white">8秒 (入门)</button>
+                <button type="button" data-exhale="12" class="exhale-opt px-2.5 py-1 rounded-lg text-xs font-semibold bg-white border border-stone-200 text-stone-600">12秒 (标准)</button>
+                <button type="button" data-exhale="16" class="exhale-opt px-2.5 py-1 rounded-lg text-xs font-semibold bg-white border border-stone-200 text-stone-600">16秒 (进阶)</button>
+              </div>
+            </div>
+            <div class="flex gap-2.5">
+              <button id="btnStartBreath" type="button" class="flex-1 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-sm font-bold transition-colors">
+                开始呼吸训练
+              </button>
+              <button id="btnResetBreath" type="button" class="px-4 py-2.5 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-700 text-sm font-semibold transition-colors">
+                重置
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tool 3: Mic Self-Check Recorder -->
+        <div id="lab-recorder-card" class="bg-white rounded-2xl border border-stone-200 p-5 sm:p-6 shadow-sm flex flex-col justify-between gap-5">
+          <div>
+            <h2 class="text-lg font-bold text-stone-900">录音回听自检台</h2>
+            <p class="text-xs text-stone-500 mt-0.5">本地浏览器录音（不上传任何服务器），唱完 15 秒立刻回听对比</p>
+          </div>
+
+          <div class="bg-stone-50 rounded-2xl border border-stone-200/80 p-4 space-y-4">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-2">
+                <span id="recDot" class="w-2.5 h-2.5 rounded-full bg-stone-300"></span>
+                <span id="recStatus" class="text-sm font-semibold text-stone-700">等待录音</span>
+              </div>
+              <span id="recTimer" class="text-sm font-bold tabular-nums text-stone-900">00:00</span>
+            </div>
+
+            <div class="flex gap-2.5">
+              <button id="btnStartRec" type="button" class="flex-1 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-sm font-bold transition-colors">
+                ● 开始录音
+              </button>
+              <button id="btnStopRec" type="button" disabled class="px-4 py-2.5 rounded-xl bg-stone-200 text-stone-400 text-sm font-semibold cursor-not-allowed transition-colors">
+                停止
+              </button>
+            </div>
+
+            <div id="recErrorBox" class="hidden text-xs text-amber-800 bg-amber-50 border border-amber-200 rounded-xl p-3 leading-relaxed"></div>
+
+            <div id="recPlaybackWrap" class="hidden space-y-2 pt-2 border-t border-stone-200">
+              <div class="text-xs font-semibold text-stone-600">最新录音回放：</div>
+              <audio id="recAudioPlayer" controls class="w-full h-10"></audio>
+            </div>
+          </div>
+
+          <div class="bg-stone-900 text-stone-200 rounded-xl p-4 space-y-2 text-xs">
+            <div class="font-bold text-amber-400">回听 3 项自检清单：</div>
+            <div>1. 尾音有没有发抖或突然断气？（气息稳度）</div>
+            <div>2. 音高一上去，声音是不是立刻变尖、变挤？（喉咙松弛度）</div>
+            <div>3. 整句是不是像念书一样平铺直叙？（强弱与共鸣感）</div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: 60-DAY ROADMAP ==================== -->
+    <section id="tab-roadmap" class="tab-panel hidden space-y-6">
+      <div class="bg-white rounded-2xl border border-stone-200 p-5 sm:p-6 shadow-sm space-y-3">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h2 class="text-xl font-bold text-stone-900">60 天流行声乐进阶全景图</h2>
+            <p class="text-sm text-stone-600 mt-1">每天 15–25 分钟，按「气息 → 共鸣 → 混声 → 舞台实战」螺旋上升，次日课表会根据你的打卡反馈动态微调。</p>
+          </div>
+          <span class="px-3 py-1.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-800 text-xs font-bold shrink-0">
+            当前进度：Day 01 / 60
+          </span>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <!-- Stage 1 -->
+        <div class="bg-white rounded-2xl border-2 border-amber-400 p-5 sm:p-6 shadow-sm space-y-3 relative">
+          <div class="flex items-center justify-between">
+            <span class="px-2.5 py-1 rounded-md bg-amber-100 text-amber-800 text-xs font-bold">STAGE 1 · Day 01–15</span>
+            <span class="text-xs font-bold text-amber-600">● 进行中</span>
+          </div>
+          <h3 class="text-lg font-bold text-stone-900">气息建立与喉咙卸力（告别硬喊）</h3>
+          <p class="text-sm text-stone-600">彻底剥离“说话式浅呼吸”，建立腹式支撑与半封闭声道放松发声体感。</p>
+          <ul class="text-xs text-stone-700 space-y-1.5 pt-2 border-t border-stone-100">
+            <li>• <strong>Day 01–05</strong>：腹式呼吸、嘶音控气、弹唇与闭口哼鸣</li>
+            <li>• <strong>Day 06–10</strong>：开口元音转换（u/o/a 不挤喉）、中音区稳音</li>
+            <li>• <strong>Day 11–15</strong>：慢歌主歌连贯断句 + 首次 KTV 舒适区完整录唱</li>
+          </ul>
+        </div>
+
+        <!-- Stage 2 -->
+        <div class="bg-white rounded-2xl border border-stone-200 p-5 sm:p-6 shadow-sm space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="px-2.5 py-1 rounded-md bg-stone-100 text-stone-700 text-xs font-bold">STAGE 2 · Day 16–30</span>
+            <span class="text-xs font-medium text-stone-400">待解锁</span>
+          </div>
+          <h3 class="text-lg font-bold text-stone-900">声带闭合与立体共鸣（撕掉大白嗓）</h3>
+          <p class="text-sm text-stone-600">告别漏气、扁平、单薄的听感，让中音区拥有磁性胸声厚度与面罩集中度。</p>
+          <ul class="text-xs text-stone-700 space-y-1.5 pt-2 border-t border-stone-100">
+            <li>• <strong>Day 16–20</strong>：气泡音唤醒、声带边缘闭合与防漏气训练</li>
+            <li>• <strong>Day 21–25</strong>：胸声厚度 + 咽腔/面罩明亮共鸣定位</li>
+            <li>• <strong>Day 26–30</strong>：咬字归韵与“说话感”向“演唱感”平滑过渡</li>
+          </ul>
+        </div>
+
+        <!-- Stage 3 -->
+        <div class="bg-white rounded-2xl border border-stone-200 p-5 sm:p-6 shadow-sm space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="px-2.5 py-1 rounded-md bg-stone-100 text-stone-700 text-xs font-bold">STAGE 3 · Day 31–45</span>
+            <span class="text-xs font-medium text-stone-400">待解锁</span>
+          </div>
+          <h3 class="text-lg font-bold text-stone-900">混声打通与高音爆发（副歌不破音）</h3>
+          <p class="text-sm text-stone-600">跨越换声区断层，学会用平衡混声和强混声轻松唱出流行副歌的穿透力。</p>
+          <ul class="text-xs text-stone-700 space-y-1.5 pt-2 border-t border-stone-100">
+            <li>• <strong>Day 31–35</strong>：头声开发、滑音过换声点（消除真假声断层）</li>
+            <li>• <strong>Day 36–40</strong>：弱混声轻盈衔接 + 强混声（Belting）张力建立</li>
+            <li>• <strong>Day 41–45</strong>：高音耐力训练，连唱 3 首副歌高音不哑嗓</li>
+          </ul>
+        </div>
+
+        <!-- Stage 4 -->
+        <div class="bg-white rounded-2xl border border-stone-200 p-5 sm:p-6 shadow-sm space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="px-2.5 py-1 rounded-md bg-stone-100 text-stone-700 text-xs font-bold">STAGE 4 · Day 46–60</span>
+            <span class="text-xs font-medium text-stone-400">待解锁</span>
+          </div>
+          <h3 class="text-lg font-bold text-stone-900">流行律动与 KTV / 舞台实战</h3>
+          <p class="text-sm text-stone-600">从“唱得准”升级到“唱得抓耳、稳住全场”，打造你的 3 首拿手保留曲目。</p>
+          <ul class="text-xs text-stone-700 space-y-1.5 pt-2 border-t border-stone-100">
+            <li>• <strong>Day 46–50</strong>：强弱动态设计、气声/实声对比、尾音微颤与律动</li>
+            <li>• <strong>Day 51–55</strong>：麦克风距离控制（近麦气声/远麦高音）与 KTV 调音技巧</li>
+            <li>• <strong>Day 56–60</strong>：3 首招牌曲目精修（抒情/节奏/高潮各 1 首）与舞台抗压模拟</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- GitHub Pages Workflow Card -->
+      <div class="bg-stone-900 text-stone-200 rounded-2xl p-5 sm:p-6 space-y-3">
+        <div class="text-sm font-bold text-amber-400">GitHub Pages 持续迭代工作流</div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs leading-relaxed">
+          <div class="bg-white/5 rounded-xl p-3.5 border border-white/10">
+            <div class="font-bold text-white mb-1">1. 静态零配置部署</div>
+            把本文件存为仓库里的 <code class="text-amber-300">index.html</code>，开启 GitHub Pages 即可手机/电脑随时打开跟练。
+          </div>
+          <div class="bg-white/5 rounded-xl p-3.5 border border-white/10">
+            <div class="font-bold text-white mb-1">2. 每天 1 分钟打卡</div>
+            练完后在「打卡与次日迭代」填好喉咙体感、弹唇顺畅度和试唱卡点，一键复制结构化反馈。
+          </div>
+          <div class="bg-white/5 rounded-xl p-3.5 border border-white/10">
+            <div class="font-bold text-white mb-1">3. 反馈驱动次日课程</div>
+            把反馈发回对话，我会在保留你既有进度的基础上，针对你的卡点生成 Day 02 新课与定制音阶。
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: CHECK-IN & FEEDBACK ==================== -->
+    <section id="tab-checkin" class="tab-panel hidden space-y-6">
+      <div class="grid grid-cols-1 lg:grid-cols-5 gap-6">
+
+        <!-- Left: Feedback Form -->
+        <div class="lg:col-span-3 bg-white rounded-2xl border border-stone-200 p-5 sm:p-6 shadow-sm space-y-5">
+          <div>
+            <h2 class="text-lg font-bold text-stone-900">Day 01 练后体感打卡</h2>
+            <p class="text-xs text-stone-500 mt-0.5">如实填写今天的真实感受，次日课程会自动调整音阶范围和纠错重点</p>
+          </div>
+
+          <!-- Sliders -->
+          <div class="space-y-4">
+            <div>
+              <div class="flex justify-between text-xs font-semibold mb-1.5">
+                <span class="text-stone-700">喉咙紧绷程度（1=完全放松，5=明显扯嗓子）</span>
+                <span id="valTension" class="text-amber-700 font-bold">2 / 5</span>
+              </div>
+              <input id="inputTension" type="range" min="1" max="5" value="2" class="w-full accent-amber-600" />
+            </div>
+
+            <div>
+              <div class="flex justify-between text-xs font-semibold mb-1.5">
+                <span class="text-stone-700">气息稳定程度（1=很快断气发抖，5=平稳均匀）</span>
+                <span id="valBreath" class="text-teal-700 font-bold">3 / 5</span>
+              </div>
+              <input id="inputBreath" type="range" min="1" max="5" value="3" class="w-full accent-teal-600" />
+            </div>
+          </div>
+
+          <!-- Lip Trill Status -->
+          <div class="space-y-2">
+            <div class="text-xs font-semibold text-stone-700">弹唇练习体感：</div>
+            <div class="grid grid-cols-3 gap-2">
+              <button type="button" data-lip="顺畅连贯" class="lip-status-btn py-2 px-2.5 rounded-xl text-xs font-semibold border border-stone-200 bg-white text-stone-700 hover:bg-stone-50">顺畅连贯</button>
+              <button type="button" data-lip="高音容易断" class="lip-status-btn py-2 px-2.5 rounded-xl text-xs font-bold border-2 border-amber-500 bg-amber-50 text-amber-800">高音容易断</button>
+              <button type="button" data-lip="还弹不起来" class="lip-status-btn py-2 px-2.5 rounded-xl text-xs font-semibold border border-stone-200 bg-white text-stone-700 hover:bg-stone-50">还弹不起来</button>
+            </div>
+          </div>
+
+          <!-- Song Input + Quick Chips -->
+          <div class="space-y-2">
+            <label for="inputSong" class="block text-xs font-semibold text-stone-700">今日试唱歌曲 / 喜欢的歌手风格：</label>
+            <input id="inputSong" type="text" placeholder="例如：陈奕迅《十年》、周杰伦、林俊杰、梁静茹..." class="w-full px-3.5 py-2.5 rounded-xl border border-stone-200 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500/40 focus:border-amber-500" />
+            <div class="flex flex-wrap gap-1.5 pt-1">
+              <button type="button" class="song-chip px-2.5 py-1 rounded-lg bg-stone-100 hover:bg-stone-200 text-xs text-stone-700">陈奕迅《十年》</button>
+              <button type="button" class="song-chip px-2.5 py-1 rounded-lg bg-stone-100 hover:bg-stone-200 text-xs text-stone-700">朴树《平凡之路》</button>
+              <button type="button" class="song-chip px-2.5 py-1 rounded-lg bg-stone-100 hover:bg-stone-200 text-xs text-stone-700">周杰伦《晴天》</button>
+              <button type="button" class="song-chip px-2.5 py-1 rounded-lg bg-stone-100 hover:bg-stone-200 text-xs text-stone-700">田馥甄《小幸运》</button>
+            </div>
+          </div>
+
+          <!-- Notes -->
+          <div class="space-y-2">
+            <label for="inputNotes" class="block text-xs font-semibold text-stone-700">录音回听感受 / 遇到的具体卡点（选填）：</label>
+            <textarea id="inputNotes" rows="3" placeholder="例如：唱到副歌高音还是会挤嗓子；或者发嘶音到第6秒就开始发抖..." class="w-full px-3.5 py-2.5 rounded-xl border border-stone-200 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500/40 focus:border-amber-500"></textarea>
+          </div>
+        </div>
+
+        <!-- Right: Generated Report & Copy -->
+        <div class="lg:col-span-2 bg-stone-900 text-stone-100 rounded-2xl p-5 sm:p-6 shadow-sm flex flex-col justify-between gap-4">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-sm font-bold text-amber-400">生成的 Day 01 打卡报告</span>
+              <span class="text-xs text-stone-400">实时同步</span>
+            </div>
+            <pre id="reportPreview" class="bg-stone-950/80 border border-stone-800 rounded-xl p-3.5 text-xs text-stone-200 whitespace-pre-wrap leading-relaxed font-mono overflow-x-auto max-h-80"></pre>
+          </div>
+
+          <div class="space-y-2.5">
+            <button id="btnCopyReport" type="button" class="w-full py-3 px-4 rounded-xl bg-amber-500 hover:bg-amber-400 text-stone-950 font-bold text-sm transition-colors shadow-sm">
+              一键复制打卡反馈（去生成 Day 02）
+            </button>
+            <button id="btnSaveLog" type="button" class="w-full py-2.5 px-4 rounded-xl bg-white/10 hover:bg-white/15 text-white font-semibold text-xs transition-colors border border-white/10">
+              保存到本地打卡记录
+            </button>
+          </div>
+
+          <div id="savedLogsWrap" class="hidden pt-3 border-t border-stone-800 space-y-2">
+            <div class="text-xs font-semibold text-stone-400">本地已存打卡：</div>
+            <div id="savedLogsList" class="space-y-1.5 max-h-32 overflow-y-auto text-xs text-stone-300"></div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Toast Container -->
+  <div id="toastBox" class="hidden fixed bottom-6 left-1/2 -translate-x-1/2 z-50 bg-stone-900 text-white px-4 py-2.5 rounded-xl text-sm font-semibold shadow-lg border border-stone-700"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // ================= STATE =================
+      const STORAGE_KEY = 'pop_vocal_day01_state_v1';
+      const NOTE_NAMES = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'];
+
+      const PATTERNS = {
+        lip3: {
+          name: '弹唇 3 音短音阶',
+          steps: [0, 2, 4, 2, 0],
+          labels: ['1', '2', '3', '2', '1'],
+          beats: [1, 1, 1, 1, 2]
+        },
+        hum5: {
+          name: '闭口哼鸣 5 音阶',
+          steps: [0, 2, 4, 5, 7, 5, 4, 2, 0],
+          labels: ['1', '2', '3', '4', '5', '4', '3', '2', '1'],
+          beats: [1, 1, 1, 1, 1, 1, 1, 1, 2]
+        },
+        sustain: {
+          name: '长音气息稳控',
+          steps: [0, 7, 4, 0],
+          labels: ['1 (长音)', '5', '3', '1'],
+          beats: [4, 1, 1, 2]
+        }
+      };
+
+      let state = {
+        activeTab: 'lesson',
+        voiceType: 'male', // 'male' (base C3 = MIDI 48) | 'female' (base G3 = MIDI 55)
+        patternKey: 'lip3',
+        semitoneOffset: 0,
+        bpm: 84,
+        autoStepUp: true,
+        drills: { breath: false, lip: false, hum: false, song: false },
+        breathExhaleSec: 8,
+        breathRounds: 0,
+        tension: 2,
+        breathScore: 3,
+        lipStatus: '高音容易断',
+        song: '',
+        notes: '',
+        logs: []
+      };
+
+      // Load saved state safely
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          state = Object.assign(state, parsed);
+          if (!state.drills) state.drills = { breath: false, lip: false, hum: false, song: false };
+          if (!Array.isArray(state.logs)) state.logs = [];
+        }
+      } catch (e) { /* sandbox-safe fallback */ }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (e) { /* ignore storage errors */ }
+      }
+
+      // ================= TOAST =================
+      let toastTimer = null;
+      function showToast(msg) {
+        const el = document.getElementById('toastBox');
+        el.textContent = msg;
+        el.classList.remove('hidden');
+        el.classList.add('toast-enter');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          el.classList.add('hidden');
+          el.classList.remove('toast-enter');
+        }, 2600);
+      }
+
+      // ================= WEB AUDIO ENGINE =================
+      let audioCtx = null;
+      function getAudioCtx() {
+        if (!audioCtx) {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          if (Ctx) audioCtx = new Ctx();
+        }
+        if (audioCtx && audioCtx.state === 'suspended') {
+          audioCtx.resume().catch(() => {});
+        }
+        return audioCtx;
+      }
+
+      function midiToFreq(midi) {
+        return 440 * Math.pow(2, (midi - 69) / 12);
+      }
+
+      function midiToName(midi) {
+        const name = NOTE_NAMES[((midi % 12) + 12) % 12];
+        const octave = Math.floor(midi / 12) - 1;
+        return name + octave;
+      }
+
+      function playPianoTone(midi, durationSec = 0.7, volume = 0.28) {
+        const ctx = getAudioCtx();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+        const freq = midiToFreq(midi);
+
+        const masterGain = ctx.createGain();
+        masterGain.gain.setValueAtTime(0.001, now);
+        masterGain.gain.linearRampToValueAtTime(volume, now + 0.018);
+        masterGain.gain.exponentialRampToValueAtTime(volume * 0.45, now + Math.min(0.25, durationSec * 0.5));
+        masterGain.gain.exponentialRampToValueAtTime(0.0008, now + durationSec + 0.12);
+        masterGain.connect(ctx.destination);
+
+        // Fundamental + warm 2nd & 3rd harmonics for acoustic piano feel
+        const harmonics = [
+          { type: 'triangle', mult: 1, gain: 0.72 },
+          { type: 'sine', mult: 2, gain: 0.22 },
+          { type: 'sine', mult: 3, gain: 0.06 }
+        ];
+
+        harmonics.forEach(h => {
+          const osc = ctx.createOscillator();
+          const g = ctx.createGain();
+          osc.type = h.type;
+          osc.frequency.setValueAtTime(freq * h.mult, now);
+          g.gain.setValueAtTime(h.gain, now);
+          osc.connect(g);
+          g.connect(masterGain);
+          osc.start(now);
+          osc.stop(now + durationSec + 0.15);
+        });
+      }
+
+      function playSoftClick(freq = 660) {
+        const ctx = getAudioCtx();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+        const osc = ctx.createOscillator();
+        const g = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, now);
+        g.gain.setValueAtTime(0.08, now);
+        g.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
+        osc.connect(g);
+        g.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.09);
+      }
+
+      // ================= TAB NAVIGATION =================
+      function switchTab(tabName) {
+        state.activeTab = tabName;
+        document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+        const target = document.getElementById('tab-' + tabName);
+        if (target) target.classList.remove('hidden');
+
+        document.querySelectorAll('.tab-btn').forEach(btn => {
+          const isMatch = btn.dataset.tab === tabName;
+          btn.className = isMatch
+            ? 'tab-btn whitespace-nowrap px-3.5 py-2 text-sm font-semibold rounded-lg bg-amber-50 text-amber-800 border border-amber-200/80'
+            : 'tab-btn whitespace-nowrap px-3.5 py-2 text-sm font-medium rounded-lg text-stone-600 hover:bg-stone-100 border border-transparent';
+        });
+
+        if (tabName === 'checkin') updateReportPreview();
+        saveState();
+      }
+
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+      });
+
+      document.getElementById('btnGoLabFromHero').addEventListener('click', () => switchTab('lab'));
+
+      document.querySelectorAll('.jump-lab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const target = btn.dataset.jumpLab;
+          switchTab('lab');
+          if (target === 'scale-lip') {
+            selectPattern('lip3');
+            document.getElementById('lab-scale-card').scrollIntoView({ behavior: 'smooth', block: 'start' });
+          } else if (target === 'scale-hum') {
+            selectPattern('hum5');
+            document.getElementById('lab-scale-card').scrollIntoView({ behavior: 'smooth', block: 'start' });
+          } else if (target === 'breath') {
+            document.getElementById('lab-breath-card').scrollIntoView({ behavior: 'smooth', block: 'start' });
+          } else if (target === 'recorder') {
+            document.getElementById('lab-recorder-card').scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        });
+      });
+
+      // ================= VOICE TYPE TOGGLE =================
+      function getBaseMidi() {
+        const root = state.voiceType === 'male' ? 48 : 55; // C3 or G3
+        return root + state.semitoneOffset;
+      }
+
+      function renderVoiceUI() {
+        const btnM = document.getElementById('btnVoiceMale');
+        const btnF = document.getElementById('btnVoiceFemale');
+        if (state.voiceType === 'male') {
+          btnM.className = 'px-2.5 py-1 text-xs font-semibold rounded-md transition-colors bg-stone-900 text-white shadow-sm';
+          btnF.className = 'px-2.5 py-1 text-xs font-semibold rounded-md transition-colors text-stone-600 hover:text-stone-900';
+          document.getElementById('currentVoiceBadge').textContent = '当前：男声基准 (C3起)';
+        } else {
+          btnF.className = 'px-2.5 py-1 text-xs font-semibold rounded-md transition-colors bg-stone-900 text-white shadow-sm';
+          btnM.className = 'px-2.5 py-1 text-xs font-semibold rounded-md transition-colors text-stone-600 hover:text-stone-900';
+          document.getElementById('currentVoiceBadge').textContent = '当前：女声基准 (G3起)';
+        }
+        renderScaleUI();
+        renderMiniKeyboard();
+        updateReportPreview();
+      }
+
+      document.getElementById('btnVoiceMale').addEventListener('click', () => {
+        stopScale();
+        state.voiceType = 'male';
+        state.semitoneOffset = 0;
+        renderVoiceUI();
+        saveState();
+      });
+
+      document.getElementById('btnVoiceFemale').addEventListener('click', () => {
+        stopScale();
+        state.voiceType = 'female';
+        state.semitoneOffset = 0;
+        renderVoiceUI();
+        saveState();
+      });
+
+      // ================= DRILL PROGRESS =================
+      function renderDrillProgress() {
+        const keys = ['breath', 'lip', 'hum', 'song'];
+        let done = 0;
+        keys.forEach(k => {
+          const cb = document.querySelector(`.drill-check[data-drill="${k}"]`);
+          if (cb) cb.checked = Boolean(state.drills[k]);
+          if (state.drills[k]) done++;
+        });
+        const pct = Math.round((done / keys.length) * 100);
+        document.getElementById('lessonProgressBar').style.width = pct + '%';
+        document.getElementById('lessonProgressText').textContent = `${done}/${keys.length}`;
+        updateReportPreview();
+      }
+
+      document.querySelectorAll('.drill-check').forEach(cb => {
+        cb.addEventListener('change', () => {
+          state.drills[cb.dataset.drill] = cb.checked;
+          renderDrillProgress();
+          saveState();
+        });
+      });
+
+      // ================= SCALE PLAYER =================
+      let scaleTimers = [];
+      let isPlayingScale = false;
+
+      function selectPattern(key) {
+        stopScale();
+        state.patternKey = key;
+        document.querySelectorAll('.pattern-btn').forEach(btn => {
+          const active = btn.dataset.pattern === key;
+          btn.className = active
+            ? 'pattern-btn text-left p-3 rounded-xl border-2 border-amber-500 bg-amber-50/70 transition-all'
+            : 'pattern-btn text-left p-3 rounded-xl border border-stone-200 bg-white hover:bg-stone-50 transition-all';
+        });
+        renderScaleUI();
+        saveState();
+      }
+
+      document.querySelectorAll('.pattern-btn').forEach(btn => {
+        btn.addEventListener('click', () => selectPattern(btn.dataset.pattern));
+      });
+
+      function renderScaleUI() {
+        const base = getBaseMidi();
+        const pattern = PATTERNS[state.patternKey];
+        document.getElementById('currentKeyLabel').textContent = `${midiToName(base)} 大调`;
+
+        const container = document.getElementById('notePillsContainer');
+        container.innerHTML = '';
+        pattern.steps.forEach((step, idx) => {
+          const midi = base + step;
+          const pill = document.createElement('button');
+          pill.type = 'button';
+          pill.dataset.pillIdx = String(idx);
+          pill.className = 'note-pill px-3 py-2 rounded-xl bg-stone-800 border border-stone-700 text-stone-200 flex flex-col items-center min-w-[46px] hover:border-amber-500/60';
+          pill.innerHTML = `<span class="text-sm font-bold leading-none">${pattern.labels[idx]}</span><span class="text-[10px] text-stone-400 mt-1">${midiToName(midi)}</span>`;
+          pill.addEventListener('click', () => {
+            playPianoTone(midi, 0.75);
+            highlightPill(idx);
+            setTimeout(() => clearPillHighlights(), 450);
+          });
+          container.appendChild(pill);
+        });
+      }
+
+      function highlightPill(idx) {
+        clearPillHighlights();
+        const pill = document.querySelector(`[data-pill-idx="${idx}"]`);
+        if (pill) pill.classList.add('active');
+      }
+
+      function clearPillHighlights() {
+        document.querySelectorAll('.note-pill.active').forEach(el => el.classList.remove('active'));
+      }
+
+      function stopScale() {
+        scaleTimers.forEach(t => clearTimeout(t));
+        scaleTimers = [];
+        isPlayingScale = false;
+        clearPillHighlights();
+        document.getElementById('playScaleIcon').textContent = '▶';
+        document.getElementById('playScaleLabel').textContent = '播放当前音阶';
+        document.getElementById('scaleStatusText').textContent = '已就绪，点击「播放当前音阶」开始跟练';
+      }
+
+      function playCurrentScaleSequence() {
+        stopScale();
+        isPlayingScale = true;
+        document.getElementById('playScaleIcon').textContent = '■';
+        document.getElementById('playScaleLabel').textContent = '正在跟练中...';
+
+        const pattern = PATTERNS[state.patternKey];
+        const base = getBaseMidi();
+        const beatSec = 60 / state.bpm;
+
+        // Play root chord arpeggio cue briefly before melody
+        document.getElementById('scaleStatusText').textContent = `正在演奏：${pattern.name} (${midiToName(base)})`;
+        let elapsedMs = 0;
+
+        pattern.steps.forEach((step, idx) => {
+          const durSec = pattern.beats[idx] * beatSec;
+          const midi = base + step;
+          const timer = setTimeout(() => {
+            if (!isPlayingScale) return;
+            highlightPill(idx);
+            playPianoTone(midi, Math.max(0.35, durSec * 0.92));
+          }, elapsedMs);
+          scaleTimers.push(timer);
+          elapsedMs += durSec * 1000;
+        });
+
+        const endTimer = setTimeout(() => {
+          if (!isPlayingScale) return;
+          clearPillHighlights();
+          if (state.autoStepUp && state.semitoneOffset < 7) {
+            state.semitoneOffset += 1;
+            renderScaleUI();
+            renderMiniKeyboard();
+            saveState();
+            const nextTimer = setTimeout(() => {
+              if (isPlayingScale) playCurrentScaleSequence();
+            }, 650);
+            scaleTimers.push(nextTimer);
+          } else {
+            stopScale();
+            if (state.autoStepUp && state.semitoneOffset >= 7) {
+              showToast('已完成本组升调练习！已自动回到起始音区');
+              state.semitoneOffset = 0;
+              renderScaleUI();
+              renderMiniKeyboard();
+            }
+          }
+        }, elapsedMs + 150);
+        scaleTimers.push(endTimer);
+      }
+
+      document.getElementById('btnPlayScale').addEventListener('click', () => {
+        if (isPlayingScale) {
+          stopScale();
+        } else {
+          playCurrentScaleSequence();
+        }
+      });
+
+      document.getElementById('btnStopScale').addEventListener('click', stopScale);
+
+      document.getElementById('btnKeyDown').addEventListener('click', () => {
+        stopScale();
+        state.semitoneOffset = Math.max(-4, state.semitoneOffset - 1);
+        renderScaleUI();
+        renderMiniKeyboard();
+        playPianoTone(getBaseMidi(), 0.6);
+        saveState();
+      });
+
+      document.getElementById('btnKeyUp').addEventListener('click', () => {
+        stopScale();
+        state.semitoneOffset = Math.min(8, state.semitoneOffset + 1);
+        renderScaleUI();
+        renderMiniKeyboard();
+        playPianoTone(getBaseMidi(), 0.6);
+        saveState();
+      });
+
+      document.getElementById('btnKeyReset').addEventListener('click', () => {
+        stopScale();
+        state.semitoneOffset = 0;
+        renderScaleUI();
+        renderMiniKeyboard();
+        playPianoTone(getBaseMidi(), 0.6);
+        saveState();
+      });
+
+      const bpmSlider = document.getElementById('bpmSlider');
+      bpmSlider.value = state.bpm;
+      document.getElementById('bpmValue').textContent = state.bpm + ' BPM';
+      bpmSlider.addEventListener('input', () => {
+        state.bpm = Number(bpmSlider.value);
+        document.getElementById('bpmValue').textContent = state.bpm + ' BPM';
+        saveState();
+      });
+
+      const autoStepToggle = document.getElementById('autoStepUpToggle');
+      autoStepToggle.checked = state.autoStepUp;
+      autoStepToggle.addEventListener('change', () => {
+        state.autoStepUp = autoStepToggle.checked;
+        saveState();
+      });
+
+      function renderMiniKeyboard() {
+        const kb = document.getElementById('miniKeyboard');
+        kb.innerHTML = '';
+        const base = getBaseMidi();
+        const majorIntervals = [0, 2, 4, 5, 7, 9, 11, 12];
+        const solfege = ['1 Do', '2 Re', '3 Mi', '4 Fa', '5 Sol', '6 La', '7 Si', '1\' Do'];
+        majorIntervals.forEach((interval, i) => {
+          const midi = base + interval;
+          const keyBtn = document.createElement('button');
+          keyBtn.type = 'button';
+          keyBtn.className = 'piano-key py-3 px-1 rounded-xl border border-stone-200 bg-white hover:bg-amber-50/70 flex flex-col items-center justify-center shadow-sm';
+          keyBtn.innerHTML = `<span class="text-xs font-bold text-stone-900">${solfege[i]}</span><span class="text-[10px] text-stone-400 mt-0.5">${midiToName(midi)}</span>`;
+          keyBtn.addEventListener('click', () => {
+            playPianoTone(midi, 0.85);
+            keyBtn.classList.add('pressed');
+            setTimeout(() => keyBtn.classList.remove('pressed'), 180);
+          });
+          kb.appendChild(keyBtn);
+        });
+      }
+
+      // ================= BREATH TIMER =================
+      let breathInterval = null;
+      let breathRunning = false;
+      let breathPhase = 'idle'; // 'inhale' | 'hold' | 'exhale'
+      let breathSecLeft = 0;
+
+      function updateBreathRoundBadge() {
+        document.getElementById('breathRoundBadge').textContent = `已完成 ${state.breathRounds} 轮`;
+      }
+
+      function setBreathVisual(phase, sec) {
+        const outer = document.getElementById('breathOuterRing');
+        const inner = document.getElementById('breathInnerRing');
+        const phaseEl = document.getElementById('breathPhaseText');
+        const countEl = document.getElementById('breathCountdown');
+        const hintEl = document.getElementById('breathCueHint');
+
+        countEl.textContent = sec > 0 ? sec + 's' : '--';
+
+        if (phase === 'inhale') {
+          phaseEl.textContent = '慢吸气';
+          outer.className = 'breath-ring absolute inset-0 rounded-full bg-teal-200/80 scale-105';
+          inner.className = 'breath-ring relative w-32 h-32 rounded-full bg-teal-600 text-white flex flex-col items-center justify-center shadow-lg scale-105';
+          hintEl.textContent = '腰腹向四周扩张，双肩保持下沉不动';
+        } else if (phase === 'hold') {
+          phaseEl.textContent = '腰腹撑住';
+          outer.className = 'breath-ring absolute inset-0 rounded-full bg-amber-200/80 scale-105';
+          inner.className = 'breath-ring relative w-32 h-32 rounded-full bg-amber-600 text-white flex flex-col items-center justify-center shadow-lg scale-105';
+          hintEl.textContent = '保持小腹微撑，喉咙打开不憋死';
+        } else if (phase === 'exhale') {
+          phaseEl.textContent = '匀速发“嘶”';
+          outer.className = 'breath-ring absolute inset-0 rounded-full bg-indigo-100/80 scale-75';
+          inner.className = 'breath-ring relative w-32 h-32 rounded-full bg-indigo-600 text-white flex flex-col items-center justify-center shadow-md scale-95';
+          hintEl.textContent = '像轮胎缓慢漏气，声音细长、音量均匀不发抖';
+        } else {
+          phaseEl.textContent = '准备开始';
+          outer.className = 'breath-ring absolute inset-0 rounded-full bg-teal-100/70 scale-75';
+          inner.className = 'breath-ring relative w-32 h-32 rounded-full bg-teal-600 text-white flex flex-col items-center justify-center shadow-md';
+          hintEl.textContent = '放松双肩，一手放小腹，准备感受腰腹向外扩张';
+        }
+      }
+
+      function stopBreathTimer(resetVisual = true) {
+        if (breathInterval) clearInterval(breathInterval);
+        breathInterval = null;
+        breathRunning = false;
+        document.getElementById('btnStartBreath').textContent = '开始呼吸训练';
+        if (resetVisual) setBreathVisual('idle', 0);
+      }
+
+      function startBreathCycle() {
+        stopBreathTimer(false);
+        breathRunning = true;
+        document.getElementById('btnStartBreath').textContent = '暂停呼吸训练';
+        breathPhase = 'inhale';
+        breathSecLeft = 4;
+        playSoftClick(523);
+        setBreathVisual(breathPhase, breathSecLeft);
+
+        breathInterval = setInterval(() => {
+          breathSecLeft -= 1;
+          if (breathSecLeft <= 0) {
+            if (breathPhase === 'inhale') {
+              breathPhase = 'hold';
+              breathSecLeft = 2;
+              playSoftClick(659);
+            } else if (breathPhase === 'hold') {
+              breathPhase = 'exhale';
+              breathSecLeft = state.breathExhaleSec;
+              playSoftClick(784);
+            } else {
+              state.breathRounds += 1;
+              updateBreathRoundBadge();
+              saveState();
+              if (state.breathRounds === 5 && !state.drills.breath) {
+                state.drills.breath = true;
+                renderDrillProgress();
+                showToast('已完成 5 轮 4-2-8 呼吸，已自动勾选模块 1！');
+              }
+              breathPhase = 'inhale';
+              breathSecLeft = 4;
+              playSoftClick(523);
+            }
+          }
+          setBreathVisual(breathPhase, breathSecLeft);
+        }, 1000);
+      }
+
+      document.getElementById('btnStartBreath').addEventListener('click', () => {
+        if (breathRunning) {
+          stopBreathTimer(true);
+        } else {
+          startBreathCycle();
+        }
+      });
+
+      document.getElementById('btnResetBreath').addEventListener('click', () => {
+        stopBreathTimer(true);
+        state.breathRounds = 0;
+        updateBreathRoundBadge();
+        saveState();
+      });
+
+      document.querySelectorAll('.exhale-opt').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.breathExhaleSec = Number(btn.dataset.exhale);
+          renderExhaleOpts();
+          if (breathRunning) startBreathCycle();
+          saveState();
+        });
+      });
+
+      function renderExhaleOpts() {
+        document.querySelectorAll('.exhale-opt').forEach(btn => {
+          const active = Number(btn.dataset.exhale) === state.breathExhaleSec;
+          btn.className = active
+            ? 'exhale-opt px-2.5 py-1 rounded-lg text-xs font-bold bg-teal-600 text-white'
+            : 'exhale-opt px-2.5 py-1 rounded-lg text-xs font-semibold bg-white border border-stone-200 text-stone-600 hover:bg-stone-100';
+        });
+      }
+
+      // ================= MIC RECORDER =================
+      let mediaRecorder = null;
+      let audioChunks = [];
+      let recInterval = null;
+      let recSeconds = 0;
+      let currentAudioUrl = null;
+
+      function formatTime(sec) {
+        const m = String(Math.floor(sec / 60)).padStart(2, '0');
+        const s = String(sec % 60).padStart(2, '0');
+        return `${m}:${s}`;
+      }
+
+      document.getElementById('btnStartRec').addEventListener('click', async () => {
+        const errBox = document.getElementById('recErrorBox');
+        errBox.classList.add('hidden');
+
+        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+          errBox.textContent = '当前环境不支持直接调用浏览器麦克风；部署到 GitHub Pages（HTTPS）后即可直接录音，或暂时用手机自带语音备忘录回听。';
+          errBox.classList.remove('hidden');
+          return;
+        }
+
+        try {
+          const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+          audioChunks = [];
+          mediaRecorder = new MediaRecorder(stream);
+          mediaRecorder.ondataavailable = e => {
+            if (e.data && e.data.size > 0) audioChunks.push(e.data);
+          };
+          mediaRecorder.onstop = () => {
+            stream.getTracks().forEach(t => t.stop());
+            const blob = new Blob(audioChunks, { type: 'audio/webm' });
+            if (currentAudioUrl) URL.revokeObjectURL(currentAudioUrl);
+            currentAudioUrl = URL.createObjectURL(blob);
+            const player = document.getElementById('recAudioPlayer');
+            player.src = currentAudioUrl;
+            document.getElementById('recPlaybackWrap').classList.remove('hidden');
+          };
+          mediaRecorder.start();
+
+          recSeconds = 0;
+          document.getElementById('recTimer').textContent = '00:00';
+          document.getElementById('recStatus').textContent = '正在录音中...';
+          document.getElementById('recDot').className = 'w-2.5 h-2.5 rounded-full bg-rose-600 animate-pulse';
+          document.getElementById('btnStartRec').disabled = true;
+          document.getElementById('btnStartRec').classList.add('opacity-50', 'cursor-not-allowed');
+          const stopBtn = document.getElementById('btnStopRec');
+          stopBtn.disabled = false;
+          stopBtn.className = 'px-4 py-2.5 rounded-xl bg-stone-900 hover:bg-stone-800 text-white text-sm font-semibold transition-colors';
+
+          if (recInterval) clearInterval(recInterval);
+          recInterval = setInterval(() => {
+            recSeconds += 1;
+            document.getElementById('recTimer').textContent = formatTime(recSeconds);
+          }, 1000);
+        } catch (err) {
+          errBox.textContent = '未能获取麦克风权限（可能被浏览器拦截或当前处于无麦预览模式）。部署到 GitHub Pages 后授权麦克风即可使用，今天也可先用手机录音回听。';
+          errBox.classList.remove('hidden');
+        }
+      });
+
+      document.getElementById('btnStopRec').addEventListener('click', () => {
+        if (mediaRecorder && mediaRecorder.state !== 'inactive') {
+          mediaRecorder.stop();
+        }
+        if (recInterval) clearInterval(recInterval);
+        document.getElementById('recStatus').textContent = '录音完成，点击下方试听';
+        document.getElementById('recDot').className = 'w-2.5 h-2.5 rounded-full bg-teal-500';
+        const startBtn = document.getElementById('btnStartRec');
+        startBtn.disabled = false;
+        startBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+        const stopBtn = document.getElementById('btnStopRec');
+        stopBtn.disabled = true;
+        stopBtn.className = 'px-4 py-2.5 rounded-xl bg-stone-200 text-stone-400 text-sm font-semibold cursor-not-allowed transition-colors';
+      });
+
+      // ================= CHECK-IN & REPORT GENERATOR =================
+      function buildReportText() {
+        const drillNames = {
+          breath: '4-2-8 腹式呼吸与嘶音',
+          lip: '弹唇 3 音短音阶',
+          hum: '闭口哼鸣 5 音阶',
+          song: '流行乐句试唱与录音回听'
+        };
+        const completed = Object.keys(drillNames).filter(k => state.drills[k]).map(k => drillNames[k]);
+        const voiceLabel = state.voiceType === 'male' ? '男声 (C3起)' : '女声 (G3起)';
+        const songText = state.song.trim() || '暂未填写';
+        const notesText = state.notes.trim() || '无额外补充';
+
+        return [
+          `【流行声乐 60 天 · Day 01 打卡反馈】`,
+          `- 声部音域：${voiceLabel}`,
+          `- 完成模块（${completed.length}/4）：${completed.length ? completed.join('、') : '尚未勾选'}`,
+          `- 呼吸训练：已完成 ${state.breathRounds} 轮（吐气 ${state.breathExhaleSec} 秒档）`,
+          `- 喉咙紧绷度：${state.tension} / 5（1最放松，5最紧）`,
+          `- 气息稳定度：${state.breathScore} / 5（1易断气，5很稳）`,
+          `- 弹唇体感：${state.lipStatus}`,
+          `- 试唱歌曲/偏好：${songText}`,
+          `- 录音回听与卡点：${notesText}`,
+          ``,
+          `请根据以上 Day 01 反馈，为我生成 Day 02 的针对性进阶课程与练声页面。`
+        ].join('\n');
+      }
+
+      function updateReportPreview() {
+        document.getElementById('reportPreview').textContent = buildReportText();
+      }
+
+      const inputTension = document.getElementById('inputTension');
+      const inputBreath = document.getElementById('inputBreath');
+      const inputSong = document.getElementById('inputSong');
+      const inputNotes = document.getElementById('inputNotes');
+
+      inputTension.value = state.tension;
+      document.getElementById('valTension').textContent = `${state.tension} / 5`;
+      inputTension.addEventListener('input', () => {
+        state.tension = Number(inputTension.value);
+        document.getElementById('valTension').textContent = `${state.tension} / 5`;
+        updateReportPreview();
+        saveState();
+      });
+
+      inputBreath.value = state.breathScore;
+      document.getElementById('valBreath').textContent = `${state.breathScore} / 5`;
+      inputBreath.addEventListener('input', () => {
+        state.breathScore = Number(inputBreath.value);
+        document.getElementById('valBreath').textContent = `${state.breathScore} / 5`;
+        updateReportPreview();
+        saveState();
+      });
+
+      function renderLipStatusBtns() {
+        document.querySelectorAll('.lip-status-btn').forEach(btn => {
+          const active = btn.dataset.lip === state.lipStatus;
+          btn.className = active
+            ? 'lip-status-btn py-2 px-2.5 rounded-xl text-xs font-bold border-2 border-amber-500 bg-amber-50 text-amber-800'
+            : 'lip-status-btn py-2 px-2.5 rounded-xl text-xs font-semibold border border-stone-200 bg-white text-stone-700 hover:bg-stone-50';
+        });
+      }
+
+      document.querySelectorAll('.lip-status-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.lipStatus = btn.dataset.lip;
+          renderLipStatusBtns();
+          updateReportPreview();
+          saveState();
+        });
+      });
+
+      inputSong.value = state.song;
+      inputSong.addEventListener('input', () => {
+        state.song = inputSong.value;
+        updateReportPreview();
+        saveState();
+      });
+
+      document.querySelectorAll('.song-chip').forEach(chip => {
+        chip.addEventListener('click', () => {
+          state.song = chip.textContent;
+          inputSong.value = state.song;
+          updateReportPreview();
+          saveState();
+        });
+      });
+
+      inputNotes.value = state.notes;
+      inputNotes.addEventListener('input', () => {
+        state.notes = inputNotes.value;
+        updateReportPreview();
+        saveState();
+      });
+
+      document.getElementById('btnCopyReport').addEventListener('click', () => {
+        const text = buildReportText();
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(() => {
+            showToast('打卡反馈已复制！直接粘贴发给我即可生成 Day 02');
+          }).catch(() => fallbackCopy(text));
+        } else {
+          fallbackCopy(text);
+        }
+      });
+
+      function fallbackCopy(text) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          showToast('打卡反馈已复制！直接粘贴发给我即可生成 Day 02');
+        } catch (e) {
+          showToast('请手动选中右侧文本复制');
+        }
+        document.body.removeChild(ta);
+      }
+
+      function renderSavedLogs() {
+        const wrap = document.getElementById('savedLogsWrap');
+        const list = document.getElementById('savedLogsList');
+        if (!state.logs.length) {
+          wrap.classList.add('hidden');
+          return;
+        }
+        wrap.classList.remove('hidden');
+        list.innerHTML = '';
+        state.logs.slice(0, 5).forEach(item => {
+          const div = document.createElement('div');
+          div.className = 'bg-white/5 rounded-lg px-2.5 py-1.5 border border-white/10 flex items-center justify-between gap-2';
+          div.innerHTML = `<span class="truncate">${item.time} · 紧绷${item.tension}/5 · 气息${item.breath}/5</span><span class="text-amber-400 shrink-0">${item.lip}</span>`;
+          list.appendChild(div);
+        });
+      }
+
+      document.getElementById('btnSaveLog').addEventListener('click', () => {
+        const now = new Date();
+        const timeStr = `${now.getMonth() + 1}/${now.getDate()} ${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+        state.logs.unshift({
+          time: timeStr,
+          tension: state.tension,
+          breath: state.breathScore,
+          lip: state.lipStatus
+        });
+        state.logs = state.logs.slice(0, 10);
+        saveState();
+        renderSavedLogs();
+        showToast('已保存到本地打卡记录');
+      });
+
+      // ================= INIT =================
+      renderVoiceUI();
+      selectPattern(state.patternKey);
+      renderDrillProgress();
+      renderExhaleOpts();
+      updateBreathRoundBadge();
+      renderLipStatusBtns();
+      renderSavedLogs();
+      updateReportPreview();
+      switchTab(state.activeTab || 'lesson');
+    })();
+  </script>
+</body>
+</html>
