@@ -73,27 +73,14 @@
           </div>
         </div>
 
-        <div class="flex items-center gap-2 shrink-0">
-          <!-- Install Desktop/Home Shortcut Button -->
-          <button id="btnInstallApp" type="button" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-amber-300 bg-amber-50 hover:bg-amber-100 text-amber-900 text-xs font-bold transition-colors" title="安装到桌面快捷方式">
-            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
-              <polyline points="7 10 12 15 17 10"/>
-              <line x1="12" x2="12" y1="15" y2="3"/>
-            </svg>
-            <span class="hidden sm:inline">安装到桌面</span>
-            <span class="sm:hidden">安装</span>
-          </button>
-
-          <!-- Global Voice Type Switch -->
-          <div class="flex items-center gap-1 bg-stone-100 p-1 rounded-lg border border-stone-200 shrink-0" role="group" aria-label="声部切换">
+        <!-- Global Voice Type Switch -->
+        <div class="flex items-center gap-1 bg-stone-100 p-1 rounded-lg border border-stone-200 shrink-0" role="group" aria-label="声部切换">
           <button id="btnVoiceMale" type="button" class="px-2.5 py-1 text-xs font-semibold rounded-md transition-colors bg-stone-900 text-white shadow-sm">
             男声 (C3起)
           </button>
           <button id="btnVoiceFemale" type="button" class="px-2.5 py-1 text-xs font-semibold rounded-md transition-colors text-stone-600 hover:text-stone-900">
             女声 (G3起)
           </button>
-          </div>
         </div>
       </div>
 
@@ -630,29 +617,6 @@
     </section>
 
   </main>
-
-  <!-- PWA Install Guide Modal -->
-  <div id="installModal" class="hidden fixed inset-0 z-50 bg-stone-950/60 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-white rounded-2xl max-w-md w-full p-5 sm:p-6 shadow-xl border border-stone-200 space-y-4">
-      <div class="flex items-center justify-between">
-        <h3 class="text-base font-bold text-stone-900">安装到桌面 / 主屏幕</h3>
-        <button id="btnCloseInstallModal" type="button" class="w-8 h-8 rounded-lg hover:bg-stone-100 text-stone-500 flex items-center justify-center font-bold">✕</button>
-      </div>
-      <div class="space-y-3 text-xs sm:text-sm text-stone-600 leading-relaxed">
-        <div class="bg-stone-50 rounded-xl p-3 border border-stone-100">
-          <div class="font-bold text-stone-900 mb-1">iPhone / iPad (Safari)</div>
-          点击浏览器底部的<strong>分享图标（方框向上箭头）</strong> → 向下滑动选择<strong>「添加到主屏幕」</strong> → 点击右上角「添加」。
-        </div>
-        <div class="bg-stone-50 rounded-xl p-3 border border-stone-100">
-          <div class="font-bold text-stone-900 mb-1">Android / 电脑 Chrome / Edge</div>
-          点击浏览器地址栏右侧的<strong>安装图标</strong>，或点击右上角菜单「⋮」→ 选择<strong>「安装应用 / 添加到主屏幕」</strong>。
-        </div>
-      </div>
-      <button id="btnOkInstallModal" type="button" class="w-full py-2.5 rounded-xl bg-stone-900 hover:bg-stone-800 text-white text-sm font-bold transition-colors">
-        我知道了
-      </button>
-    </div>
-  </div>
 
   <!-- Toast Container -->
   <div id="toastBox" class="hidden fixed bottom-6 left-1/2 -translate-x-1/2 z-50 bg-stone-900 text-white px-4 py-2.5 rounded-xl text-sm font-semibold shadow-lg border border-stone-700"></div>
@@ -1453,51 +1417,7 @@
         showToast('已保存到本地打卡记录');
       });
 
-      // ================= PWA INSTALL & SERVICE WORKER =================
-      let deferredInstallPrompt = null;
-      const btnInstallApp = document.getElementById('btnInstallApp');
-      const installModal = document.getElementById('installModal');
-
-      if (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) {
-        btnInstallApp.classList.add('hidden');
-      }
-
-      window.addEventListener('beforeinstallprompt', (e) => {
-        e.preventDefault();
-        deferredInstallPrompt = e;
-      });
-
-      window.addEventListener('appinstalled', () => {
-        deferredInstallPrompt = null;
-        btnInstallApp.classList.add('hidden');
-        showToast('已成功安装到桌面！以后可直接从桌面图标打开');
-      });
-
-      btnInstallApp.addEventListener('click', async () => {
-        if (deferredInstallPrompt) {
-          deferredInstallPrompt.prompt();
-          try {
-            const choice = await deferredInstallPrompt.userChoice;
-            if (choice && choice.outcome === 'accepted') {
-              showToast('正在安装桌面快捷方式...');
-            }
-          } catch (e) { /* ignore */ }
-          deferredInstallPrompt = null;
-        } else {
-          installModal.classList.remove('hidden');
-        }
-      });
-
-      document.getElementById('btnCloseInstallModal').addEventListener('click', () => {
-        installModal.classList.add('hidden');
-      });
-      document.getElementById('btnOkInstallModal').addEventListener('click', () => {
-        installModal.classList.add('hidden');
-      });
-      installModal.addEventListener('click', (e) => {
-        if (e.target === installModal) installModal.classList.add('hidden');
-      });
-
+      // ================= SERVICE WORKER =================
       if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
         window.addEventListener('load', () => {
           navigator.serviceWorker.register('./sw.js').catch(() => {});
